@@ -1,0 +1,49 @@
+# Render Blueprint for JARVIS 4.0 backend
+# Deploy this file from the repository root using Render > New > Blueprint.
+services:
+  - type: web
+    name: jarvis-ai-backend
+    runtime: node
+    plan: starter
+    region: frankfurt
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_SSL
+        value: "true"
+      - key: WORKSPACE_ID
+        value: personal
+      - key: DATABASE_URL
+        sync: false
+      - key: JARVIS_ACCESS_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: TOKEN_ENCRYPTION_KEY
+        generateValue: true
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: JARVIS_GITHUB_TOKEN
+        sync: false
+      - key: JARVIS_GITHUB_REPOSITORY
+        value: Joseph-web-max/Jarvis
+      - key: JARVIS_GITHUB_BASE_BRANCH
+        value: main
+      - key: PUBLIC_API_URL
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_REDIRECT_URI
+        sync: false
