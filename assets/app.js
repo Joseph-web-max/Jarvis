@@ -211,22 +211,45 @@
     try { recognition.start(); } catch { showToast('Could not start microphone. Please try again.'); stopListening(); }
   }
   async function refreshAuthStatus() {
+    const authPanel = $('#backendAuthPanel');
+    const connectorWorkspace = $('#connectorWorkspace');
+    const authStatus = $('#backendAuthStatus');
+
+    // Keep the private-workspace sign-in panel discoverable before the
+    // hosted backend URL is configured or while the backend is offline.
+    authPanel.hidden = false;
+    connectorWorkspace.hidden = true;
+    backendAuthenticated = false;
+
     if (!apiBase()) {
-      $('#backendAuthPanel').hidden = true; $('#connectorWorkspace').hidden = true;
-      $('#googleConnectorMessage').textContent = 'Configure a backend URL in Settings to connect Google services.';
+      authStatus.textContent = 'Backend URL not configured. Open Settings → AI Connection and save your hosted backend URL ending in /api/chat. Then return here to sign in.';
+      $('#googleConnectorMessage').textContent = 'Connect your hosted backend before connecting Google services.';
       return;
     }
+
+    authStatus.textContent = 'Checking private backend connection…';
     try {
       const response = await fetch(apiUrl('/api/auth/status'), { credentials:'include' });
+      if (!response.ok) throw new Error(`Backend returned HTTP ${response.status}`);
       const data = await response.json();
       backendAuthenticated = Boolean(data.authenticated) || !data.authRequired;
-      $('#backendAuthPanel').hidden = !data.authRequired || backendAuthenticated;
-      $('#connectorWorkspace').hidden = !backendAuthenticated;
-      if (data.authRequired && !backendAuthenticated) $('#backendAuthStatus').textContent = 'Sign in to continue.';
-      if (backendAuthenticated) await refreshGoogleStatus();
+      authPanel.hidden = !data.authRequired || backendAuthenticated;
+      connectorWorkspace.hidden = !backendAuthenticated;
+
+      if (data.authRequired && !backendAuthenticated) {
+        authStatus.textContent = 'Backend connected. Enter your private workspace password to sign in.';
+      } else if (backendAuthenticated) {
+        authStatus.textContent = 'Private workspace authenticated.';
+        await refreshGoogleStatus();
+      } else {
+        authStatus.textContent = 'Backend connected. Authentication is not required by this backend.';
+      }
     } catch (error) {
-      $('#backendAuthPanel').hidden = true; $('#connectorWorkspace').hidden = true;
-      $('#googleConnectorMessage').textContent = `Backend unavailable: ${error.message}`;
+      backendAuthenticated = false;
+      authPanel.hidden = false;
+      connectorWorkspace.hidden = true;
+      authStatus.textContent = `Cannot reach the private backend: ${error.message}. Check the backend URL and confirm that the hosted service is deployed and running.`;
+      $('#googleConnectorMessage').textContent = 'Google services are unavailable until the private backend is reachable and authenticated.';
     }
   }
   async function refreshGoogleStatus() {
