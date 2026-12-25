@@ -1,4 +1,4 @@
-const CACHE='jarvis-shell-v4';
+const CACHE='jarvis-shell-v5';
 const SHELL=['./','./index.html','./assets/styles.css','./assets/app.js','./assets/advanced.js','./assets/evolution.js','./manifest.webmanifest'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL))));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))));
