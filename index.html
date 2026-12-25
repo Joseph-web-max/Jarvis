@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="JARVIS — your personal AI command centre.">
+  <title>JARVIS 4.0 — Advanced Personal AI System</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%230b1c31' stroke='%2300d9ff' stroke-width='4'/%3E%3Cpath d='M50 19v62M19 50h62M28 28l44 44M72 28L28 72' stroke='%2300d9ff' stroke-width='3' opacity='.8'/%3E%3Ccircle cx='50' cy='50' r='12' fill='%2300d9ff'/%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/app.js" defer></script>
+  <script src="assets/advanced.js" defer></script>
+  <script src="assets/evolution.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="JARVIS home">
+        <span class="brand-mark"><span></span></span>
+        <span class="brand-copy"><strong>JARVIS</strong><small>PERSONAL AI SYSTEM</small></span>
+      </a>
+
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">◈</span>Dashboard</button>
+        <button class="nav-item" data-view="assistant"><span class="nav-icon">◎</span>AI Assistant</button>
+        <button class="nav-item" data-view="tasks"><span class="nav-icon">▤</span>Tasks <span class="nav-count" id="taskNavCount">0</span></button>
+        <button class="nav-item" data-view="notes"><span class="nav-icon">▧</span>Knowledge & Notes</button>
+        <button class="nav-item" data-view="automations"><span class="nav-icon">⟲</span>Automations</button>
+        <button class="nav-item" data-view="research"><span class="nav-icon">⌕</span>Web Research</button>
+        <button class="nav-item" data-view="agents"><span class="nav-icon">✧</span>AI Agents</button>
+        <button class="nav-item" data-view="connectors"><span class="nav-icon">⇄</span>Connectors</button>
+        <button class="nav-item" data-view="computer"><span class="nav-icon">▣</span>Computer Control</button>
+        <button class="nav-item" data-view="memory"><span class="nav-icon">◉</span>Long-term Memory</button>
+        <button class="nav-item" data-view="documents"><span class="nav-icon">▧</span>Document Studio</button>
+        <button class="nav-item" data-view="business"><span class="nav-icon">⌁</span>Business & Creative</button>
+        <button class="nav-item" data-view="security"><span class="nav-icon">⬡</span>Security Centre</button>
+        <button class="nav-item" data-view="evolution"><span class="nav-icon">⟳</span>Evolution Engine</button>
+        <button class="nav-item" data-view="mobile"><span class="nav-icon">▣</span>Mobile Companion</button>
+      </nav>
+
+      <div class="sidebar-divider"></div>
+      <div class="workspace-label">SYSTEM</div>
+      <nav class="main-nav">
+        <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span>Settings</button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <div class="connection-card">
+        <div class="connection-top"><span class="pulse-dot"></span><span id="connectionLabel">LOCAL MODE</span></div>
+        <p id="connectionDescription">Your assistant is running in this browser.</p>
+        <button class="text-button" data-view="settings">Configure connection <span>↗</span></button>
+      </div>
+      <div class="profile-row">
+        <div class="avatar">G</div>
+        <div class="profile-copy"><strong>My workspace</strong><small>Personal account</small></div>
+        <span class="profile-menu">•••</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+          <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="pageTitle">Dashboard</strong></div>
+        </div>
+        <div class="topbar-right">
+          <div class="system-status"><span class="pulse-dot"></span><span id="topStatus">SYSTEM ONLINE</span></div>
+          <div class="top-divider"></div>
+          <div class="clock-block"><strong id="clock">--:--</strong><small id="dateLabel">Loading date</small></div>
+          <button class="icon-button" id="topSettings" aria-label="Settings">⚙</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="welcome-row">
+          <div><div class="eyebrow">PERSONAL COMMAND CENTRE <span class="eyebrow-line"></span></div><h1>Good day. <span class="gradient-text">How can I help?</span></h1><p class="subheading">Your workspace is ready. Give JARVIS a task or review what needs your attention.</p></div>
+          <button class="primary-button" data-view="assistant"><span>◎</span> Talk to JARVIS</button>
+        </div>
+
+        <div class="hero-grid">
+          <article class="hero-card">
+            <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+            <div class="hero-content">
+              <div class="hero-kicker"><span class="pulse-dot"></span> JARVIS CORE <span class="hero-version">V 2.0</span></div>
+              <h2>Your personal<br><span>intelligence system.</span></h2>
+              <p>Ask questions, organise your day, capture ideas and connect the tools you use.</p>
+              <button class="hero-action" data-view="assistant">Start a conversation <span>→</span></button>
+            </div>
+            <div class="reactor-wrap" aria-hidden="true"><div class="reactor-ring ring-a"></div><div class="reactor-ring ring-b"></div><div class="reactor-ring ring-c"></div><div class="reactor-core"><span></span></div><div class="reactor-tick tick-a"></div><div class="reactor-tick tick-b"></div></div>
+            <div class="hero-coordinate">J / 07.24.01 <span>CORE STANDBY</span></div>
+          </article>
+          <article class="quick-panel panel">
+            <div class="panel-heading"><div><span class="eyebrow">QUICK ACCESS</span><h3>What would you like to do?</h3></div><span class="panel-menu">•••</span></div>
+            <div class="quick-actions">
+              <button class="quick-action" data-quick="Plan my day"><span class="quick-icon cyan">◷</span><span><strong>Plan my day</strong><small>Organise priorities</small></span><b>↗</b></button>
+              <button class="quick-action" data-quick="Help me research a topic"><span class="quick-icon purple">⌕</span><span><strong>Research a topic</strong><small>Explore an idea</small></span><b>↗</b></button>
+              <button class="quick-action" data-quick="Help me write something"><span class="quick-icon amber">✎</span><span><strong>Write something</strong><small>Draft and refine</small></span><b>↗</b></button>
+              <button class="quick-action" data-quick="Give me a productivity tip"><span class="quick-icon green">✧</span><span><strong>Get suggestions</strong><small>Find your next move</small></span><b>↗</b></button>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-heading"><div><span class="eyebrow">OVERVIEW</span><h3>Your activity at a glance</h3></div><span class="muted-label">UPDATED LIVE</span></div>
+        <div class="stats-grid">
+          <article class="stat-card panel"><div class="stat-top"><span>OPEN TASKS</span><span class="stat-icon cyan">▤</span></div><div class="stat-value" id="openTaskStat">0</div><div class="stat-foot"><span class="stat-neutral">Your active workload</span></div></article>
+          <article class="stat-card panel"><div class="stat-top"><span>COMPLETED</span><span class="stat-icon green">✓</span></div><div class="stat-value" id="completedStat">0</div><div class="stat-foot"><span class="stat-neutral">Tasks finished</span></div></article>
+          <article class="stat-card panel"><div class="stat-top"><span>SAVED NOTES</span><span class="stat-icon purple">▧</span></div><div class="stat-value" id="notesStat">0</div><div class="stat-foot"><span class="stat-neutral">Ideas in your workspace</span></div></article>
+          <article class="stat-card panel"><div class="stat-top"><span>AUTOMATIONS</span><span class="stat-icon amber">⟲</span></div><div class="stat-value">03</div><div class="stat-foot"><span class="stat-neutral">Templates available</span></div></article>
+        </div>
+
+        <div class="bottom-grid">
+          <article class="panel list-panel"><div class="panel-heading"><div><span class="eyebrow">YOUR PRIORITIES</span><h3>Tasks to focus on</h3></div><button class="small-link" data-view="tasks">View all →</button></div><div id="dashboardTasks" class="compact-list"></div></article>
+          <article class="panel list-panel"><div class="panel-heading"><div><span class="eyebrow">RECENT EVENTS</span><h3>Activity timeline</h3></div><span class="live-tag">LIVE</span></div><div id="activityList" class="activity-list"></div></article>
+        </div>
+        <footer class="app-footer"><span>JARVIS PERSONAL AI SYSTEM</span><span>BUILT FOR YOUR WORKFLOW <b>✦</b></span></footer>
+      </section>
+
+      <section class="view" id="view-assistant">
+        <div class="page-intro"><div><div class="eyebrow">CONVERSATIONAL INTELLIGENCE</div><h1>AI <span class="gradient-text">Assistant</span></h1><p class="subheading">Talk naturally. Ask questions, explore ideas or get help with your work.</p></div><div class="assistant-state"><span class="pulse-dot"></span><span id="assistantMode">READY TO ASSIST</span></div></div>
+        <div class="assistant-layout">
+          <div class="chat-panel panel">
+            <div class="chat-header"><div class="chat-avatar"><div class="mini-reactor"></div></div><div><strong>JARVIS</strong><small><span class="pulse-dot"></span> Personal AI assistant</small></div><button class="icon-button chat-clear" id="clearChat" title="Clear conversation">↺</button></div>
+            <div class="chat-messages" id="chatMessages" aria-live="polite">
+              <div class="message assistant-message"><div class="message-avatar">J</div><div class="message-body"><div class="message-meta">JARVIS <span>NOW</span></div><div class="message-bubble">Hello. I'm JARVIS, your personal assistant. I can research the web, route work to specialist agents, prepare Gmail drafts and manage calendar events after you connect those services. What shall we work on?</div></div></div>
+            </div>
+            <div class="chat-suggestions" id="chatSuggestions"><button data-suggestion="Help me plan my day">Plan my day</button><button data-suggestion="Give me three ideas for a project">Brainstorm ideas</button><button data-suggestion="Help me write a professional email">Write an email</button></div>
+            <form class="chat-composer" id="chatForm"><button type="button" class="voice-button" id="micButton" aria-label="Start voice input" title="Voice input">⌁</button><label class="sr-only" for="chatInput">Message JARVIS</label><textarea id="chatInput" rows="1" placeholder="Message JARVIS..." maxlength="6000"></textarea><span class="composer-hint">ENTER TO SEND · SHIFT + ENTER FOR NEW LINE</span><button type="submit" class="send-button" aria-label="Send message">↑</button></form>
+            <div class="chat-disclaimer">JARVIS can make mistakes. Verify important information before acting on it.</div>
+          </div>
+          <aside class="assistant-side"><article class="panel voice-card"><span class="eyebrow">VOICE INTERFACE</span><div class="voice-visual" id="voiceVisual"><div class="voice-ring vr1"></div><div class="voice-ring vr2"></div><div class="voice-core">J</div></div><h3 id="voiceTitle">Voice mode ready</h3><p id="voiceDescription">Use your microphone to speak to JARVIS. Browser support and microphone permission are required.</p><button class="outline-button" id="voiceToggle">Start listening <span>⌁</span></button><button class="primary-button" id="realtimeVoiceButton" type="button">Start real-time voice conversation <span>◉</span></button><div id="realtimeVoiceStatus" class="connection-result" role="status">Real-time speech-to-speech requires an OpenAI API key and microphone permission.</div><label class="toggle-row voice-loop"><span><strong>Continuous conversation</strong><small>Listen again after each spoken reply.</small></span><input type="checkbox" id="continuousVoice"></label><button class="text-button voice-stop" id="stopSpeaking">Stop speaking</button></article>
+            <article class="panel capability-card"><span class="eyebrow">CAPABILITIES</span><h3>Designed to work with you.</h3><div class="capability-item"><span class="cap-icon">✧</span><span><strong>Think & create</strong><small>Ideas, writing and problem solving</small></span></div><div class="capability-item"><span class="cap-icon">◷</span><span><strong>Stay organised</strong><small>Tasks, notes and reminders</small></span></div><div class="capability-item"><span class="cap-icon">⌘</span><span><strong>Research & connect</strong><small>Web sources, Gmail and Calendar</small></span></div></article></aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-tasks">
+        <div class="page-intro"><div><div class="eyebrow">PERSONAL PRODUCTIVITY</div><h1>Task <span class="gradient-text">Manager</span></h1><p class="subheading">Capture your priorities and keep your momentum.</p></div><button class="primary-button" id="addTaskTop">＋ Add task</button></div>
+        <div class="task-summary stats-grid"><article class="stat-card panel"><div class="stat-top"><span>ALL TASKS</span><span class="stat-icon cyan">▤</span></div><div class="stat-value" id="allTasksStat">0</div></article><article class="stat-card panel"><div class="stat-top"><span>IN PROGRESS</span><span class="stat-icon amber">◷</span></div><div class="stat-value" id="progressTasksStat">0</div></article><article class="stat-card panel"><div class="stat-top"><span>COMPLETED</span><span class="stat-icon green">✓</span></div><div class="stat-value" id="doneTasksStat">0</div></article></div>
+        <article class="panel full-panel"><div class="panel-heading"><div><span class="eyebrow">YOUR TASK LIST</span><h3>All priorities</h3></div><select id="taskFilter" class="dark-select" aria-label="Filter tasks"><option value="all">All tasks</option><option value="open">Active</option><option value="done">Completed</option></select></div><form class="add-inline-form" id="taskForm"><input id="taskInput" type="text" placeholder="What needs to get done?" maxlength="140" required><select id="taskPriority" class="dark-select"><option value="normal">Normal priority</option><option value="high">High priority</option><option value="low">Low priority</option></select><input id="taskDue" type="date" class="dark-input" aria-label="Due date"><button class="primary-button" type="submit">Add task</button></form><div id="taskList" class="task-list"></div></article>
+      </section>
+
+      <section class="view" id="view-notes">
+        <div class="page-intro"><div><div class="eyebrow">PERSONAL KNOWLEDGE SPACE</div><h1>Knowledge & <span class="gradient-text">Notes</span></h1><p class="subheading">Keep useful thoughts, plans and information in one place.</p></div></div>
+        <div class="notes-layout"><article class="panel note-editor"><span class="eyebrow">CAPTURE AN IDEA</span><h3>New note</h3><form id="noteForm"><label for="noteTitle">Title</label><input id="noteTitle" class="dark-input" type="text" placeholder="Give your note a title" maxlength="90" required><label for="noteContent">Your note</label><textarea id="noteContent" class="dark-textarea" rows="7" placeholder="Write down an idea, meeting note or something to remember..." maxlength="5000" required></textarea><button class="primary-button" type="submit">Save note <span>＋</span></button></form></article><article class="panel notes-library"><div class="panel-heading"><div><span class="eyebrow">YOUR LIBRARY</span><h3>Saved notes</h3></div><span class="muted-label" id="noteCountLabel">0 NOTES</span></div><div id="notesList" class="notes-grid"></div></article></div>
+      </section>
+
+      <section class="view" id="view-automations">
+        <div class="page-intro"><div><div class="eyebrow">WORKFLOW CONTROL</div><h1>Smart <span class="gradient-text">Automations</span></h1><p class="subheading">Create recurring jobs that run on your hosted JARVIS server.</p></div><span class="live-tag">SERVER SCHEDULER</span></div>
+        <article class="panel full-panel"><div class="panel-heading"><div><span class="eyebrow">NEW WORKFLOW</span><h3>Schedule an automation</h3></div></div><form id="automationCreateForm" class="automation-form"><label for="automationName">Workflow name</label><input id="automationName" class="dark-input" maxlength="100" placeholder="Morning briefing" required><label for="automationKind">Workflow</label><select id="automationKind" class="dark-select"><option value="daily_briefing">Daily briefing (calendar + open tasks → email)</option><option value="research_digest">Research digest (live research → email)</option></select><label for="automationCron">Schedule (cron)</label><input id="automationCron" class="dark-input" value="0 7 * * 1-5" placeholder="0 7 * * 1-5" required><small class="field-help">Example: 0 7 * * 1-5 = every weekday at 07:00.</small><label for="automationTimezone">Timezone</label><input id="automationTimezone" class="dark-input" value="Africa/Nairobi" required><label for="automationEmail">Recipient email</label><input id="automationEmail" class="dark-input" type="email" placeholder="you@example.com" required><label for="automationQuery">Research topic (for research digest)</label><input id="automationQuery" class="dark-input" maxlength="500" placeholder="Optional research question"><button class="primary-button" type="submit">Create and enable workflow</button><small class="field-help">Creating a workflow authorises its scheduled email action. Confirm the recipient and schedule carefully. Requires PostgreSQL, a persistent backend and connected Google account.</small></form><div id="automationCreateStatus" class="connection-result" role="status"></div></article>
+        <article class="panel full-panel"><div class="panel-heading"><div><span class="eyebrow">ACTIVE WORKFLOWS</span><h3>Automation control centre</h3></div><button class="outline-button small-outline" id="refreshAutomations">Refresh</button></div><div id="automationList" class="integration-list"><div class="empty-state">Connect your backend to load scheduled workflows.</div></div></article>
+      </section>
+
+      <section class="view" id="view-research">
+        <div class="page-intro"><div><div class="eyebrow">LIVE INTERNET INTELLIGENCE</div><h1>Web <span class="gradient-text">Research</span></h1><p class="subheading">Search current web sources and turn them into a cited research brief.</p></div><span class="live-tag">TAVILY SEARCH</span></div>
+        <article class="panel full-panel research-panel">
+          <form id="researchForm" class="research-form"><input id="researchQuery" class="dark-input" type="search" maxlength="500" placeholder="What should JARVIS research?" required><select id="researchDepth" class="dark-select"><option value="advanced">In-depth research</option><option value="basic">Quick research</option></select><button class="primary-button" type="submit">⌕ Research</button></form>
+          <div id="researchStatus" class="connection-result" role="status">Connect the backend and add TAVILY_API_KEY to enable live search.</div>
+          <div id="researchAnswer" class="research-answer" hidden></div>
+          <div id="researchResults" class="research-results"></div>
+        </article>
+        <div class="notice-panel"><span class="notice-icon">ⓘ</span><div><strong>Source-aware answers</strong><p>JARVIS uses retrieved search extracts, shows source links, and marks information that could not be verified from the results. Always open important sources before relying on them.</p></div></div>
+      </section>
+
+      <section class="view" id="view-agents">
+        <div class="page-intro"><div><div class="eyebrow">SPECIALISED AI WORKERS</div><h1>Multi-Agent <span class="gradient-text">Command</span></h1><p class="subheading">Route a request to a specialist agent, or let the orchestrator choose.</p></div><span class="live-tag">7 AGENTS</span></div>
+        <div class="agent-grid">
+          <button class="panel agent-card selected" data-agent-card="orchestrator"><span class="automation-icon cyan">✧</span><strong>Orchestrator</strong><small>Routes work to the right specialist</small></button>
+          <button class="panel agent-card" data-agent-card="research"><span class="automation-icon purple">⌕</span><strong>Research Agent</strong><small>Web sources and research briefs</small></button>
+          <button class="panel agent-card" data-agent-card="productivity"><span class="automation-icon green">◷</span><strong>Productivity Agent</strong><small>Plans, priorities and workflows</small></button>
+          <button class="panel agent-card" data-agent-card="email"><span class="automation-icon amber">✉</span><strong>Email Agent</strong><small>Inbox summaries and draft writing</small></button>
+          <button class="panel agent-card" data-agent-card="calendar"><span class="automation-icon cyan">▦</span><strong>Calendar Agent</strong><small>Schedules and event preparation</small></button>
+          <button class="panel agent-card" data-agent-card="writing"><span class="automation-icon purple">✎</span><strong>Writing Agent</strong><small>Messages, reports and creative copy</small></button>
+          <button class="panel agent-card" data-agent-card="coding"><span class="automation-icon green">⌘</span><strong>Coding Agent</strong><small>Software design and debugging</small></button>
+          <button class="panel agent-card" data-agent-card="business"><span class="automation-icon cyan">▥</span><strong>Business Agent</strong><small>KPIs, operations and growth</small></button>
+          <button class="panel agent-card" data-agent-card="finance"><span class="automation-icon green">＄</span><strong>Finance Agent</strong><small>Budgets and financial summaries</small></button>
+          <button class="panel agent-card" data-agent-card="creative"><span class="automation-icon purple">✦</span><strong>Creative Agent</strong><small>Branding and creative campaigns</small></button>
+          <button class="panel agent-card" data-agent-card="documents"><span class="automation-icon amber">▧</span><strong>Document Agent</strong><small>Analyse files and extract insights</small></button>
+          <button class="panel agent-card" data-agent-card="security"><span class="automation-icon cyan">⬡</span><strong>Security Agent</strong><small>Review configuration and access</small></button>
+          <button class="panel agent-card" data-agent-card="automation"><span class="automation-icon amber">⟲</span><strong>Automation Agent</strong><small>Design and troubleshoot workflows</small></button>
+        </div>
+        <article class="panel full-panel agent-runner"><div class="panel-heading"><div><span class="eyebrow">AGENT WORKSPACE</span><h3>Give your agents a task</h3></div><span id="selectedAgentLabel" class="muted-label">ORCHESTRATOR</span></div>
+          <form id="agentForm" class="agent-form"><textarea id="agentPrompt" class="dark-textarea" rows="4" maxlength="5000" placeholder="Describe what you need JARVIS to do..." required></textarea><button type="submit" class="primary-button">Run selected agent <span>→</span></button></form>
+          <div id="agentStatus" class="connection-result" role="status"></div><div id="agentResult" class="agent-result" hidden></div>
+        </article>
+        <div class="notice-panel"><span class="notice-icon">ⓘ</span><div><strong>Human approval remains in control</strong><p>Agents can research and prepare content. Account access, calendar changes, message drafts and computer actions use separate controls and do not run automatically.</p></div></div>
+      </section>
+
+      <section class="view" id="view-connectors">
+        <div class="page-intro"><div><div class="eyebrow">ACCOUNT INTEGRATIONS</div><h1>Connected <span class="gradient-text">Services</span></h1><p class="subheading">Connect Gmail and Google Calendar through Google's secure OAuth consent screen.</p></div><span id="googleStatusBadge" class="coming-badge">NOT CONNECTED</span></div>
+        <article class="panel connector-auth" id="backendAuthPanel" hidden><div><span class="eyebrow">PRIVATE WORKSPACE</span><h3>Sign in to JARVIS</h3><p class="settings-description">Your backend is protected by a workspace password. Sign in before accessing connected accounts.</p></div><form id="backendLoginForm"><input id="backendPassword" class="dark-input" type="password" autocomplete="current-password" placeholder="Workspace password" required><button class="primary-button" type="submit">Sign in</button></form><div id="backendAuthStatus" class="connection-result" role="status"></div></article>
+        <div id="connectorWorkspace" hidden>
+          <article class="panel connector-card"><div class="connector-brand"><div class="connector-logo google-logo">G</div><div><h3>Google Workspace</h3><p>One secure connection for Gmail and Google Calendar.</p><small id="googleAccountLabel">Not connected</small></div></div><div class="connector-actions"><button id="googleConnect" class="primary-button">Connect Google</button><button id="googleDisconnect" class="danger-button" hidden>Disconnect</button><button id="workspaceLogout" class="text-button">Sign out</button></div><p id="googleConnectorMessage" class="field-help">Permissions requested: read Gmail, manage drafts, and view/create events on calendars you own. Gmail draft creation and sending are separate actions. Sending is available only through a final confirmation step.</p></article>
+          <div class="connector-grid">
+            <article class="panel full-panel"><div class="panel-heading"><div><span class="eyebrow">GMAIL</span><h3>Inbox overview</h3></div><button id="loadGmail" class="outline-button small-outline" disabled>Load latest emails</button></div><div id="gmailMessages" class="integration-list"><div class="empty-state">Connect Google to view your inbox.</div></div>
+              <form id="gmailDraftForm" class="integration-form"><h4>Create an email draft</h4><input id="draftTo" class="dark-input" type="email" placeholder="Recipient email" required><input id="draftSubject" class="dark-input" type="text" maxlength="250" placeholder="Subject" required><textarea id="draftBody" class="dark-textarea" rows="4" maxlength="12000" placeholder="Email message..." required></textarea><button class="primary-button" type="submit" disabled id="createGmailDraft">Save draft to Gmail</button><small class="field-help">Drafts are saved to Gmail for your review.</small></form>
+              <form id="gmailSendForm" class="integration-form"><h4>Send an email (approval required)</h4><input id="sendTo" class="dark-input" type="email" placeholder="Recipient email" required><input id="sendSubject" class="dark-input" type="text" maxlength="250" placeholder="Subject" required><textarea id="sendBody" class="dark-textarea" rows="3" maxlength="12000" placeholder="Email message..." required></textarea><button class="danger-button" type="submit" id="sendGmail" disabled>Review and send email</button><small class="field-help">JARVIS will show a final confirmation before it calls Gmail send.</small></form>
+            </article>
+            <article class="panel full-panel"><div class="panel-heading"><div><span class="eyebrow">GOOGLE CALENDAR</span><h3>Upcoming events</h3></div><button id="loadCalendar" class="outline-button small-outline" disabled>Refresh events</button></div><div id="calendarEvents" class="integration-list"><div class="empty-state">Connect Google to view upcoming events.</div></div>
+              <form id="calendarEventForm" class="integration-form"><h4>Create a calendar event</h4><input id="eventTitle" class="dark-input" type="text" maxlength="250" placeholder="Event title" required><textarea id="eventDescription" class="dark-textarea" rows="2" placeholder="Description (optional)"></textarea><label for="eventStart">Start date and time</label><input id="eventStart" class="dark-input" type="datetime-local" required><label for="eventEnd">End date and time</label><input id="eventEnd" class="dark-input" type="datetime-local" required><button class="primary-button" type="submit" id="createCalendarEvent" disabled>Create event</button><small class="field-help">JARVIS asks for confirmation before creating the event.</small></form>
+            </article>
+          </div>
+        </div>
+        <div class="notice-panel"><span class="notice-icon">ⓘ</span><div><strong>OAuth and privacy</strong><p>Google access is granted directly on Google's consent screen. Tokens are encrypted by the backend. You can disconnect Google here or revoke access in your Google Account. Use a private backend and review the requested scopes.</p></div></div>
+      </section>
+
+      <section class="view" id="view-computer">
+        <div class="page-intro"><div><div class="eyebrow">LOCAL DEVICE BRIDGE</div><h1>Computer <span class="gradient-text">Control</span></h1><p class="subheading">Open approved websites in a dedicated browser running on your own computer.</p></div><span id="computerStatusBadge" class="coming-badge">LOCAL BRIDGE OFFLINE</span></div>
+        <article class="panel full-panel computer-panel"><div class="panel-heading"><div><span class="eyebrow">AUTHORISATION REQUIRED</span><h3>Connect your local browser bridge</h3></div><div class="connector-actions"><button id="checkComputerBridge" class="outline-button small-outline">Check status</button><button id="closeComputerBrowser" class="outline-button small-outline">Close browser</button></div></div>
+          <form id="computerSettingsForm" class="computer-form"><label for="computerBridgeUrl">Local bridge address</label><input id="computerBridgeUrl" class="dark-input" type="url" value="http://127.0.0.1:3210" required><label for="computerBridgeToken">Local control token</label><input id="computerBridgeToken" class="dark-input" type="password" placeholder="Paste CONTROL_TOKEN from your local .env" required><button type="submit" class="primary-button">Save local connection</button></form>
+          <div class="computer-divider"></div><form id="computerOpenForm" class="computer-form"><label for="computerTargetUrl">Website to open</label><input id="computerTargetUrl" class="dark-input" type="url" placeholder="https://github.com" required><button id="openComputerUrl" type="submit" class="primary-button">Open approved website</button></form>
+          <div id="computerResult" class="connection-result" role="status">The bridge runs locally and only opens hostnames explicitly allowlisted in its configuration.</div><div class="computer-tools"><button class="outline-button" id="inspectComputerPage" type="button">Inspect current page</button><div id="computerPageSummary" class="agent-result" hidden></div><form id="computerActionForm" class="computer-form"><label for="computerActionKind">Approved action</label><select id="computerActionKind" class="dark-select"><option value="click">Click a named link or button</option><option value="fill">Fill a labelled text field</option></select><label for="computerActionTarget">Exact button/link text or field label</label><input id="computerActionTarget" class="dark-input" placeholder="For example: Search" required><label for="computerActionValue">Text to enter (fill only)</label><input id="computerActionValue" class="dark-input" placeholder="Text to type into a labelled field"><button class="primary-button" type="submit">Review and approve action</button></form></div>
+        </article>
+        <div class="notice-panel"><span class="notice-icon">ⓘ</span><div><strong>Strict control limits</strong><p>The local companion binds to 127.0.0.1 and only opens exact approved public hostnames. After separate confirmation, it can click an exact visible link or button outside forms and fill a non-sensitive labelled text field. It cannot execute shell commands, read local files, submit forms, send messages, make purchases or bypass security controls. Approve each URL and action.</p></div></div>
+      </section>
+
+      <section class="view" id="view-evolution">
+        <div class="page-intro"><div><div class="eyebrow">CONTROLLED SELF-IMPROVEMENT</div><h1>Evolution <span class="gradient-text">Engine</span></h1><p class="subheading">Describe a change. JARVIS studies your GitHub code, prepares a reviewable update and waits for your approval.</p></div><span id="evolutionStatusBadge" class="coming-badge">CHECKING SETUP</span></div>
+        <article class="panel full-panel evolution-intro"><div class="evolution-flow"><div><b>01</b><strong>Describe</strong><small>Tell JARVIS what to improve.</small></div><span>→</span><div><b>02</b><strong>Review</strong><small>Inspect the plan and generated code.</small></div><span>→</span><div><b>03</b><strong>Validate</strong><small>GitHub runs checks on a separate branch.</small></div><span>→</span><div><b>04</b><strong>Approve</strong><small>You choose whether to install it.</small></div></div><div id="evolutionStatus" class="connection-result" role="status">Checking GitHub and database configuration…</div></article>
+        <article class="panel full-panel"><span class="eyebrow">REQUEST A SYSTEM UPDATE</span><h3>What should JARVIS improve?</h3><p class="settings-description">Use clear instructions. JARVIS reads a limited set of source files from your configured GitHub repository and proposes complete file changes. It cannot directly change the live system.</p><form id="evolutionPromptForm" class="evolution-prompt-form"><label for="evolutionPrompt">Requested feature or correction</label><textarea id="evolutionPrompt" class="dark-textarea" rows="5" maxlength="3000" placeholder="Example: Add a project workspace where I can create projects, assign tasks, track deadlines and view progress. Keep the existing dashboard and modules working." required></textarea><button class="primary-button" type="submit">✧ Generate update proposal</button><div id="evolutionCreateStatus" class="field-help" role="status"></div></form></article>
+        <article class="panel full-panel"><div class="panel-heading"><div><span class="eyebrow">UPDATE QUEUE</span><h3>Proposals awaiting your decision</h3></div><button class="outline-button small-outline" id="refreshEvolution">Refresh</button></div><div id="evolutionProposalList" class="integration-list"><div class="empty-state">No proposals loaded yet.</div></div></article>
+        <article class="panel full-panel evolution-detail" id="evolutionDetail" hidden><div class="panel-heading"><div><span class="eyebrow">PROPOSAL REVIEW</span><h3 id="evolutionDetailTitle">Update details</h3></div><span id="evolutionDetailState" class="coming-badge">PROPOSED</span></div><p id="evolutionDescription" class="settings-description"></p><div class="evolution-meta-grid"><div><small>RISK REVIEW</small><p id="evolutionRisk"></p></div><div><small>VALIDATION PLAN</small><ul id="evolutionTestPlan"></ul></div></div><div><span class="eyebrow">FILES CHANGED</span><div id="evolutionFiles" class="evolution-files"></div></div><div id="evolutionPullRequest" class="evolution-pr" hidden></div><div id="evolutionChecks" class="evolution-checks" hidden></div><div id="evolutionActions" class="evolution-actions"></div><p class="field-help">The update is not installed until you choose the install action after reviewing the GitHub pull request and passing checks. Rejection closes any open proposal pull request.</p></article>
+        <div class="notice-panel"><span class="notice-icon">⚠</span><div><strong>You remain in control</strong><p>JARVIS cannot approve its own code, edit environment secrets, add dependencies, change GitHub workflows, bypass branch protections or deploy without your approval. GitHub review checks must pass before the install action is enabled. Backend deployments still require a matching deployment workflow on your hosting provider.</p></div></div>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="page-intro"><div><div class="eyebrow">CONFIGURATION</div><h1>System <span class="gradient-text">Settings</span></h1><p class="subheading">Choose how JARVIS connects and communicates.</p></div></div>
+        <div class="settings-layout"><article class="panel settings-panel"><span class="eyebrow">AI CONNECTION</span><h3>Connect your AI backend</h3><p class="settings-description">For live AI responses, deploy the optional backend separately and enter its public URL below. Never put a secret API key in this browser app.</p><form id="settingsForm"><label for="apiEndpoint">Backend chat endpoint</label><input id="apiEndpoint" class="dark-input" type="url" placeholder="https://your-backend.example.com/api/chat"><small class="field-help">Example: https://your-backend.example.com/api/chat</small><label class="toggle-row"><span><strong>Speak assistant responses</strong><small>Read JARVIS replies aloud when supported.</small></span><input type="checkbox" id="speakReplies"></label><label class="toggle-row"><span><strong>Use compact timestamps</strong><small>Show shorter time labels in conversation.</small></span><input type="checkbox" id="compactTime" checked></label><button type="submit" class="primary-button">Save settings</button></form><div class="connection-result" id="settingsFeedback" role="status"></div></article><article class="panel settings-panel"><span class="eyebrow">LOCAL DATA</span><h3>Your browser workspace</h3><p class="settings-description">Tasks and notes are saved locally first and synchronised to PostgreSQL when your signed-in backend and cloud database are configured.</p><div class="data-row"><span>Tasks saved</span><strong id="settingsTaskCount">0</strong></div><div class="data-row"><span>Notes saved</span><strong id="settingsNoteCount">0</strong></div><div class="data-row"><span>AI mode</span><strong id="settingsAiMode">Demo mode</strong></div><button class="danger-button" id="exportData">Export my data</button><button class="subtle-danger" id="clearData">Clear local workspace data</button></article></div>
+        <div class="advanced-settings-grid">
+          <article class="panel settings-panel"><span class="eyebrow">API & AI PROVIDERS</span><h3>Connect your provider keys</h3><p class="settings-description">Enter keys here only after signing into your private JARVIS backend. They are encrypted and stored on the server; they are never saved in browser storage or returned to the page.</p><form id="providerKeyForm" class="integration-form"><label for="providerSelect">Provider</label><select id="providerSelect" class="dark-select"><option value="openai">OpenAI — AI, agents, realtime voice and web search</option><option value="tavily">Tavily — dedicated web research search</option></select><label for="providerKey">API key</label><input id="providerKey" class="dark-input" type="password" autocomplete="off" minlength="12" placeholder="Paste provider API key" required><button class="primary-button" type="submit">Save encrypted API key</button></form><div id="providerStatus" class="provider-status-list"></div><p class="field-help">Environment variables configured on your hosting provider take priority and cannot be overwritten here. Never commit keys to GitHub.</p></article>
+          <article class="panel settings-panel"><span class="eyebrow">CLOUD WORKSPACE</span><h3>Sync and continuity</h3><p class="settings-description">Tasks, notes, preferences and approved memories can sync across signed-in devices when PostgreSQL is configured on the backend.</p><div class="data-row"><span>Cloud sync</span><strong id="cloudSyncState">Checking…</strong></div><div class="data-row"><span>Workspace database</span><strong id="dbState">Checking…</strong></div><div class="data-row"><span>AI provider</span><strong id="aiProviderState">Checking…</strong></div><button class="outline-button" id="forceCloudSync">Sync workspace now</button><div id="cloudSyncFeedback" class="connection-result" role="status"></div></article>
+        </div>
+        <div class="notice-panel"><span class="notice-icon">⌁</span><div><strong>Voice support</strong><p>Voice recognition depends on the browser and device. Microphone access is requested only when you start listening. Speech recognition may require an internet connection in some browsers.</p></div></div>
+      </section>
+
+      <section class="view" id="view-memory">
+        <div class="page-intro"><div><div class="eyebrow">PERSONAL CONTEXT</div><h1>Long-term <span class="gradient-text">Memory</span></h1><p class="subheading">Save facts and preferences JARVIS may use to personalise future answers. You stay in control.</p></div><span class="live-tag">USER CONTROLLED</span></div>
+        <div class="notes-layout"><article class="panel note-editor"><span class="eyebrow">SAVE A MEMORY</span><h3>Remember something</h3><form id="memoryForm"><label for="memoryText">Memory</label><textarea id="memoryText" class="dark-textarea" rows="7" maxlength="5000" placeholder="Example: My preferred report format is a concise executive summary followed by clear action points." required></textarea><button class="primary-button" type="submit">Save to secure memory</button></form></article><article class="panel notes-library"><div class="panel-heading"><div><span class="eyebrow">SAVED CONTEXT</span><h3>What JARVIS remembers</h3></div><button class="outline-button small-outline" id="refreshMemory">Refresh</button></div><div id="memoryList" class="integration-list"><div class="empty-state">Sign in and connect your backend to load memory.</div></div></article></div>
+        <div class="notice-panel"><span class="notice-icon">ⓘ</span><div><strong>Memory privacy</strong><p>Only save information you intentionally want JARVIS to use. You can delete any memory. Do not store passwords, payment credentials or highly sensitive personal information.</p></div></div>
+      </section>
+      <section class="view" id="view-documents">
+        <div class="page-intro"><div><div class="eyebrow">MULTIMODAL KNOWLEDGE WORKSPACE</div><h1>Document <span class="gradient-text">Studio</span></h1><p class="subheading">Upload documents and images for extraction, analysis and summaries.</p></div><span class="live-tag">PDF · DOCX · XLSX · IMAGE</span></div>
+        <article class="panel full-panel"><form id="documentForm" class="document-upload"><label for="documentFile">Choose a file (maximum 12 MB)</label><input id="documentFile" class="dark-input" type="file" accept=".pdf,.docx,.txt,.md,.csv,.json,.xlsx,.png,.jpg,.jpeg,.webp" required><button class="primary-button" type="submit">Analyse with JARVIS</button></form><div id="documentStatus" class="connection-result" role="status">Files are processed by your backend. Images require an OpenAI vision-capable model.</div><article id="documentOutput" class="agent-result" hidden></article></article>
+        <article class="panel full-panel"><div class="panel-heading"><div><span class="eyebrow">KNOWLEDGE ARCHIVE</span><h3>Previously analysed documents</h3></div><button class="outline-button small-outline" id="refreshDocuments">Refresh</button></div><div id="documentList" class="integration-list"></div><form id="documentQuestionForm" class="integration-form"><h4>Ask across your uploaded documents</h4><input id="documentQuestion" class="dark-input" placeholder="Ask a question about saved documents" required><button class="primary-button" type="submit">Ask document knowledge</button><div id="documentQuestionStatus" class="field-help"></div><div id="documentQuestionResult" class="agent-output-text" hidden></div></form></article>
+      </section>
+      <section class="view" id="view-business">
+        <div class="page-intro"><div><div class="eyebrow">BUSINESS & CREATIVE INTELLIGENCE</div><h1>Business <span class="gradient-text">Studio</span></h1><p class="subheading">Use specialist AI agents for business planning, finance support and creative production.</p></div><span class="live-tag">AI WORKSPACE</span></div>
+        <div class="business-shortcuts"><button class="panel business-shortcut" data-business-agent="business"><strong>Business Intelligence</strong><small>Operations, customer insights, KPIs and growth strategy</small></button><button class="panel business-shortcut" data-business-agent="finance"><strong>Finance Assistant</strong><small>Budgets, expense reviews, cash flow and report explanations</small></button><button class="panel business-shortcut" data-business-agent="creative"><strong>Creative Studio</strong><small>Brand concepts, campaigns, content and design briefs</small></button></div>
+        <article class="panel full-panel"><div class="panel-heading"><div><span class="eyebrow">SPECIALIST WORKSPACE</span><h3 id="businessAgentTitle">Business Intelligence Agent</h3></div><span class="muted-label" id="businessAgentType">BUSINESS</span></div><form id="businessAgentForm" class="agent-form"><textarea id="businessAgentPrompt" class="dark-textarea" rows="5" maxlength="5000" placeholder="Describe your business, financial or creative challenge. Do not include bank passwords or secret credentials." required></textarea><button class="primary-button" type="submit">Analyse with specialist agent</button></form><div id="businessAgentStatus" class="connection-result" role="status"></div><div id="businessAgentResult" class="agent-result" hidden></div></article>
+      </section>
+      <section class="view" id="view-security">
+        <div class="page-intro"><div><div class="eyebrow">PROTECTION & GOVERNANCE</div><h1>Security <span class="gradient-text">Centre</span></h1><p class="subheading">Monitor backend health, integration readiness and sensitive activity.</p></div><button class="outline-button" id="refreshSecurity">Run security check</button></div>
+        <article class="panel full-panel"><div class="panel-heading"><div><span class="eyebrow">SYSTEM HEALTH</span><h3>Configuration checks</h3></div><span id="securityOverall" class="coming-badge">CHECKING</span></div><div id="securityChecks" class="security-checks"><div class="empty-state">Connect the JARVIS backend to inspect the system.</div></div></article>
+        <article class="panel full-panel"><div class="panel-heading"><div><span class="eyebrow">AUDIT TRAIL</span><h3>Recent security events</h3></div><button class="outline-button small-outline" id="refreshAudit">Refresh log</button></div><div id="auditList" class="integration-list"></div></article>
+        <div class="notice-panel"><span class="notice-icon">ⓘ</span><div><strong>Security is not a substitute for review</strong><p>Use a unique password, enable HTTPS, restrict Google OAuth scopes, rotate keys after exposure, back up PostgreSQL and keep dependencies updated. This dashboard is an operational checklist, not a penetration test.</p></div></div>
+      </section>
+      <section class="view" id="view-mobile">
+        <div class="page-intro"><div><div class="eyebrow">CROSS-DEVICE COMPANION</div><h1>Mobile <span class="gradient-text">Companion</span></h1><p class="subheading">Install JARVIS as an app on Android or desktop and use cloud sync to share your workspace.</p></div><span class="live-tag">INSTALLABLE PWA</span></div>
+        <article class="panel full-panel mobile-install-panel"><div class="mobile-app-symbol">J</div><h3>Install JARVIS on this device</h3><p class="settings-description">On Android, open your GitHub Pages URL in Chrome and choose Install app or Add to Home screen. Keep the same backend workspace configured for cross-device synchronisation.</p><button class="primary-button" id="installPwaButton">Install JARVIS</button><button class="outline-button" id="enableNotifications">Test device notification</button><div id="mobileStatus" class="connection-result" role="status"></div><div class="notice-panel"><span class="notice-icon">ⓘ</span><div><strong>Current mobile scope</strong><p>This release is an installable Progressive Web App, not a native APK. Push notifications require a separately configured push provider and service-worker subscription backend. Device hardware and background execution remain subject to Android/browser restrictions.</p></div></div></article>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modalBackdrop" hidden><div class="modal panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close dialog">×</button><div class="eyebrow">JARVIS SYSTEM</div><h2 id="modalTitle">Details</h2><p id="modalText"></p><button class="primary-button" id="modalOk">Understood</button></div></div>
+</body>
+</html>

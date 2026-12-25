@@ -1,0 +1,11 @@
+{
+  "name": "jarvis-4-personal-ai-system",
+  "version": "4.0.0",
+  "private": true,
+  "scripts": {
+    "check": "node --check assets/app.js && node --check assets/advanced.js && node --check assets/evolution.js && node --check server/index.js && node --check server/evolution.js && node --check local-control/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

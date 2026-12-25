@@ -1,0 +1,14 @@
+{
+  "name": "JARVIS Personal AI System",
+  "short_name": "JARVIS",
+  "description": "Personal AI command centre with research, productivity, connected services and reviewed self-improvement.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080d18",
+  "theme_color": "#080d18",
+  "orientation": "any",
+  "icons": [
+    { "src": "assets/jarvis-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
